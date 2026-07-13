@@ -1,0 +1,60 @@
+bazel-*
+.bazelrc.user
+# Robot
+log.html
+report.html
+robot_output.xml
+# VCS generated things
+novas.fsdb
+ucli.key
+internal
+*vcst*
+novas*
+*csrc*
+# Build artifacts for UVM
+tests/uvm/rtl
+tests/uvm/sim_work
+tests/uvm/vc_hdrs.h
+# python
+__pycache__
+# downloaded bitstreams
+fpga/bitstreams
+
+# Vivado/XSim generated files
+xsim.dir/
+.Xil/
+*.jou
+*.log
+*.pb
+*.wdb
+*.vcd
+*.fst
+*.saif
+
+# Vivado project/build outputs
+*.runs/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.gen/
+*.rtd
+*.dcp
+
+# FPGA generated outputs
+fpga/my_onestep_to_fpga/phine_vu9p/.Xil/
+fpga/my_onestep_to_fpga/phine_vu9p/.bazel_output_user_root/
+fpga/my_onestep_to_fpga/phine_vu9p/prj/
+fpga/my_onestep_to_fpga/phine_vu9p/logs/
+fpga/my_onestep_to_fpga/phine_vu9p/flex*.log
+
+# Chisel/Bazel generated offline dependency cache
+fpga/my_onestep_to_fpga/phine_vu9p/chisel_gen/offline_external/
+
+# Additional simulation/generated outputs
+hdl/verilog/rvv/sve/rvv_backend_tb/coverage/
+scratch/xsim.dir/
+scratch/*.log
+scratch/*.pb
+verdiLog/
+tmp

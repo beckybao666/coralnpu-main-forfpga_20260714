@@ -1,0 +1,158 @@
+
+/home/baojinjing/myprojects/coralnpu_integration1.0/coral_npu/coralnpu-main-forfpga/fpga/my_onestep_to_fpga/phine_vu9p/software/uart_smoke/build/uart_smoke.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .init:
+
+10000000 <_start>:
+10000000:	f0010117          	auipc	sp,0xf0010
+10000004:	41010113          	addi	sp,sp,1040 # 10410 <_heap_start>
+10000008:	00000517          	auipc	a0,0x0
+1000000c:	2bc50513          	addi	a0,a0,700 # 100002c4 <_data_load>
+10000010:	f0010597          	auipc	a1,0xf0010
+10000014:	ff058593          	addi	a1,a1,-16 # 10000 <scratch_words>
+10000018:	f0010617          	auipc	a2,0xf0010
+1000001c:	fe860613          	addi	a2,a2,-24 # 10000 <scratch_words>
+10000020:	00c5fc63          	bgeu	a1,a2,10000038 <_start+0x38>
+10000024:	00052283          	lw	t0,0(a0)
+10000028:	0055a023          	sw	t0,0(a1)
+1000002c:	00450513          	addi	a0,a0,4
+10000030:	00458593          	addi	a1,a1,4
+10000034:	fec5e8e3          	bltu	a1,a2,10000024 <_start+0x24>
+10000038:	f0010517          	auipc	a0,0xf0010
+1000003c:	fc850513          	addi	a0,a0,-56 # 10000 <scratch_words>
+10000040:	f0010597          	auipc	a1,0xf0010
+10000044:	fd058593          	addi	a1,a1,-48 # 10010 <_bss_end>
+10000048:	00b57863          	bgeu	a0,a1,10000058 <_start+0x58>
+1000004c:	00052023          	sw	zero,0(a0)
+10000050:	00450513          	addi	a0,a0,4
+10000054:	feb56ce3          	bltu	a0,a1,1000004c <_start+0x4c>
+10000058:	098000ef          	jal	100000f0 <main>
+1000005c:	00000013          	nop
+10000060:	ffdff06f          	j	1000005c <_start+0x5c>
+
+Disassembly of section .text:
+
+10000064 <uart_puts>:
+10000064:	400107b7          	lui	a5,0x40010
+10000068:	40010737          	lui	a4,0x40010
+1000006c:	01478793          	addi	a5,a5,20 # 40010014 <_data_load+0x3000fd50>
+10000070:	01c70713          	addi	a4,a4,28 # 4001001c <_data_load+0x3000fd58>
+10000074:	00054603          	lbu	a2,0(a0)
+10000078:	00061663          	bnez	a2,10000084 <uart_puts+0x20>
+1000007c:	00008067          	ret
+10000080:	00000013          	nop
+10000084:	0007a683          	lw	a3,0(a5)
+10000088:	0016f693          	andi	a3,a3,1
+1000008c:	fe069ae3          	bnez	a3,10000080 <uart_puts+0x1c>
+10000090:	00c72023          	sw	a2,0(a4)
+10000094:	00150513          	addi	a0,a0,1
+10000098:	fddff06f          	j	10000074 <uart_puts+0x10>
+
+1000009c <uart_put_hex32>:
+1000009c:	01c00713          	li	a4,28
+100000a0:	40010637          	lui	a2,0x40010
+100000a4:	400106b7          	lui	a3,0x40010
+100000a8:	00000897          	auipc	a7,0x0
+100000ac:	20888893          	addi	a7,a7,520 # 100002b0 <hex.0>
+100000b0:	01460613          	addi	a2,a2,20 # 40010014 <_data_load+0x3000fd50>
+100000b4:	00e686b3          	add	a3,a3,a4
+100000b8:	ffc00593          	li	a1,-4
+100000bc:	00e557b3          	srl	a5,a0,a4
+100000c0:	00f7f793          	andi	a5,a5,15
+100000c4:	00f887b3          	add	a5,a7,a5
+100000c8:	0007c803          	lbu	a6,0(a5)
+100000cc:	00062783          	lw	a5,0(a2)
+100000d0:	0017f793          	andi	a5,a5,1
+100000d4:	00079a63          	bnez	a5,100000e8 <uart_put_hex32+0x4c>
+100000d8:	0106a023          	sw	a6,0(a3) # 40010000 <_data_load+0x3000fd3c>
+100000dc:	ffc70713          	addi	a4,a4,-4
+100000e0:	fcb71ee3          	bne	a4,a1,100000bc <uart_put_hex32+0x20>
+100000e4:	00008067          	ret
+100000e8:	00000013          	nop
+100000ec:	fe1ff06f          	j	100000cc <uart_put_hex32+0x30>
+
+100000f0 <main>:
+100000f0:	fe010113          	addi	sp,sp,-32
+100000f4:	096f07b7          	lui	a5,0x96f0
+100000f8:	00112e23          	sw	ra,28(sp)
+100000fc:	40010737          	lui	a4,0x40010
+10000100:	00378793          	addi	a5,a5,3 # 96f0003 <_heap_end+0x96d8003>
+10000104:	00812c23          	sw	s0,24(sp)
+10000108:	00912a23          	sw	s1,20(sp)
+1000010c:	00f72823          	sw	a5,16(a4) # 40010010 <_data_load+0x3000fd4c>
+10000110:	00000517          	auipc	a0,0x0
+10000114:	12c50513          	addi	a0,a0,300 # 1000023c <main+0x14c>
+10000118:	f4dff0ef          	jal	10000064 <uart_puts>
+1000011c:	00000517          	auipc	a0,0x0
+10000120:	12450513          	addi	a0,a0,292 # 10000240 <main+0x150>
+10000124:	f41ff0ef          	jal	10000064 <uart_puts>
+10000128:	00000517          	auipc	a0,0x0
+1000012c:	13c50513          	addi	a0,a0,316 # 10000264 <main+0x174>
+10000130:	f35ff0ef          	jal	10000064 <uart_puts>
+10000134:	10000537          	lui	a0,0x10000
+10000138:	f65ff0ef          	jal	1000009c <uart_put_hex32>
+1000013c:	00000517          	auipc	a0,0x0
+10000140:	10050513          	addi	a0,a0,256 # 1000023c <main+0x14c>
+10000144:	f21ff0ef          	jal	10000064 <uart_puts>
+10000148:	00000517          	auipc	a0,0x0
+1000014c:	12c50513          	addi	a0,a0,300 # 10000274 <main+0x184>
+10000150:	f15ff0ef          	jal	10000064 <uart_puts>
+10000154:	40010537          	lui	a0,0x40010
+10000158:	f45ff0ef          	jal	1000009c <uart_put_hex32>
+1000015c:	00000517          	auipc	a0,0x0
+10000160:	0e050513          	addi	a0,a0,224 # 1000023c <main+0x14c>
+10000164:	f01ff0ef          	jal	10000064 <uart_puts>
+10000168:	00000517          	auipc	a0,0x0
+1000016c:	11c50513          	addi	a0,a0,284 # 10000284 <main+0x194>
+10000170:	ef5ff0ef          	jal	10000064 <uart_puts>
+10000174:	00010537          	lui	a0,0x10
+10000178:	f25ff0ef          	jal	1000009c <uart_put_hex32>
+1000017c:	00000517          	auipc	a0,0x0
+10000180:	0c050513          	addi	a0,a0,192 # 1000023c <main+0x14c>
+10000184:	ee1ff0ef          	jal	10000064 <uart_puts>
+10000188:	434f57b7          	lui	a5,0x434f5
+1000018c:	f0010417          	auipc	s0,0xf0010
+10000190:	e7440413          	addi	s0,s0,-396 # 10000 <scratch_words>
+10000194:	24178793          	addi	a5,a5,577 # 434f5241 <_data_load+0x334f4f7d>
+10000198:	00f42023          	sw	a5,0(s0)
+1000019c:	4c4e57b7          	lui	a5,0x4c4e5
+100001a0:	05578793          	addi	a5,a5,85 # 4c4e5055 <_data_load+0x3c4e4d91>
+100001a4:	00f42223          	sw	a5,4(s0)
+100001a8:	00042783          	lw	a5,0(s0)
+100001ac:	00442703          	lw	a4,4(s0)
+100001b0:	00000517          	auipc	a0,0x0
+100001b4:	0e450513          	addi	a0,a0,228 # 10000294 <main+0x1a4>
+100001b8:	0007a4b7          	lui	s1,0x7a
+100001bc:	00e7c7b3          	xor	a5,a5,a4
+100001c0:	00f42423          	sw	a5,8(s0)
+100001c4:	00842783          	lw	a5,8(s0)
+100001c8:	12345737          	lui	a4,0x12345
+100001cc:	67870713          	addi	a4,a4,1656 # 12345678 <_data_load+0x23453b4>
+100001d0:	00e787b3          	add	a5,a5,a4
+100001d4:	00f42623          	sw	a5,12(s0)
+100001d8:	e8dff0ef          	jal	10000064 <uart_puts>
+100001dc:	00c42503          	lw	a0,12(s0)
+100001e0:	11f48493          	addi	s1,s1,287 # 7a11f <_heap_end+0x6211f>
+100001e4:	00000413          	li	s0,0
+100001e8:	eb5ff0ef          	jal	1000009c <uart_put_hex32>
+100001ec:	00000517          	auipc	a0,0x0
+100001f0:	05050513          	addi	a0,a0,80 # 1000023c <main+0x14c>
+100001f4:	e71ff0ef          	jal	10000064 <uart_puts>
+100001f8:	00000517          	auipc	a0,0x0
+100001fc:	0ac50513          	addi	a0,a0,172 # 100002a4 <main+0x1b4>
+10000200:	e65ff0ef          	jal	10000064 <uart_puts>
+10000204:	00040513          	mv	a0,s0
+10000208:	e95ff0ef          	jal	1000009c <uart_put_hex32>
+1000020c:	00000517          	auipc	a0,0x0
+10000210:	03050513          	addi	a0,a0,48 # 1000023c <main+0x14c>
+10000214:	e51ff0ef          	jal	10000064 <uart_puts>
+10000218:	00140413          	addi	s0,s0,1
+1000021c:	00012623          	sw	zero,12(sp)
+10000220:	00c12783          	lw	a5,12(sp)
+10000224:	fcf4eae3          	bltu	s1,a5,100001f8 <main+0x108>
+10000228:	00000013          	nop
+1000022c:	00c12783          	lw	a5,12(sp)
+10000230:	00178793          	addi	a5,a5,1
+10000234:	00f12623          	sw	a5,12(sp)
+10000238:	fe9ff06f          	j	10000220 <main+0x130>

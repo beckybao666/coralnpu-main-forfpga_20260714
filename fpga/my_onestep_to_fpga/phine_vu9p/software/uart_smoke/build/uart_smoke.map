@@ -1,0 +1,102 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 /tmp/ccFTUHTN.o
+ .data          0x00000000        0x0 /tmp/ccFTUHTN.o
+ .bss           0x00000000        0x0 /tmp/ccFTUHTN.o
+ .riscv.attributes
+                0x00000000       0x31 /tmp/ccFTUHTN.o
+ .text          0x00000000        0x0 /tmp/cc8taPWj.o
+ .data          0x00000000        0x0 /tmp/cc8taPWj.o
+ .bss           0x00000000        0x0 /tmp/cc8taPWj.o
+ .comment       0x00000000       0x1c /tmp/cc8taPWj.o
+ .riscv.attributes
+                0x00000000       0x33 /tmp/cc8taPWj.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+ROM              0x10000000         0x00008000         xr
+DTCM             0x00010000         0x00008000         rw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD /tmp/ccFTUHTN.o
+LOAD /tmp/cc8taPWj.o
+                0x00000400                        _stack_size = 0x400
+                0x10000000                        . = ORIGIN (ROM)
+
+.init           0x10000000       0x64
+ *(.init)
+ .init          0x10000000       0x64 /tmp/ccFTUHTN.o
+                0x10000000                _start
+ *(._init)
+
+.text           0x10000064      0x1d8
+ *(.text)
+ *(.text.*)
+ .text.uart_puts
+                0x10000064       0x38 /tmp/cc8taPWj.o
+ .text.uart_put_hex32
+                0x1000009c       0x54 /tmp/cc8taPWj.o
+ .text.startup.main
+                0x100000f0      0x14c /tmp/cc8taPWj.o
+                0x100000f0                main
+
+.rodata         0x1000023c       0x85
+ *(.srodata)
+ *(.srodata.*)
+ *(.rodata)
+ *(.rodata.*)
+ .rodata.main.str1.4
+                0x1000023c       0x71 /tmp/cc8taPWj.o
+ *fill*         0x100002ad        0x3 
+ .rodata.hex.0  0x100002b0       0x11 /tmp/cc8taPWj.o
+
+.rela.dyn       0x100002c4        0x0
+ .rela.init     0x100002c4        0x0 /tmp/ccFTUHTN.o
+
+.data           0x00010000        0x0 load address 0x100002c4
+                0x00010000                        _data_start = .
+ *(.sdata)
+ *(.sdata.*)
+ *(.data)
+ *(.data.*)
+                0x00010000                        . = ALIGN (0x4)
+                0x00010000                        _data_end = .
+                0x100002c4                        _data_load = LOADADDR (.data)
+
+.bss            0x00010000       0x10 load address 0x100002c4
+                0x00010000                        _bss_start = .
+ *(.sbss)
+ *(.sbss.*)
+ *(.bss)
+ *(.bss.*)
+ .bss.scratch_words
+                0x00010000       0x10 /tmp/cc8taPWj.o
+ *(COMMON)
+                0x00010010                        . = ALIGN (0x4)
+                0x00010010                        _bss_end = .
+
+.stack          0x00010010      0x400 load address 0x100002d0
+                0x00010010                        _stack_bottom = .
+                0x00010410                        . = (. + _stack_size)
+ *fill*         0x00010010      0x400 
+                0x00010410                        . = ALIGN (0x10)
+                0x00010410                        _stack_top = .
+                0x00010410                        _heap_start = .
+                0x00018000                        _heap_end = (ORIGIN (DTCM) + LENGTH (DTCM))
+
+/DISCARD/
+ *(.comment)
+ *(.eh_frame)
+ *(.riscv.attributes)
+                0x00000001                        ASSERT (((LOADADDR (.data) + SIZEOF (.data)) <= (ORIGIN (ROM) + LENGTH (ROM))), ROM image overflow)
+                0x00000001                        ASSERT ((_stack_top <= (ORIGIN (DTCM) + LENGTH (DTCM))), DTCM overflow)
+OUTPUT(/home/baojinjing/myprojects/coralnpu_integration1.0/coral_npu/coralnpu-main-forfpga/fpga/my_onestep_to_fpga/phine_vu9p/software/uart_smoke/build/uart_smoke.elf elf32-littleriscv)
+
+.note.GNU-stack
+                0x00000000        0x0
+ .note.GNU-stack
+                0x00000000        0x0 /tmp/cc8taPWj.o
